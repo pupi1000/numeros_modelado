@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Generadores</title>
+
+    <!-- Aplica 'dark' ANTES de cargar Tailwind si estaba guardado -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t === "dark") document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Carga Tailwind por CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configura Tailwind DESPUÉS de cargar el CDN -->
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
+
+    <!-- Fuente + animación opcional -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      html { font-family: Inter, system-ui, sans-serif; }
+      @keyframes fade-in { from { opacity:0; transform: translateY(8px) } to { opacity:1; transform: translateY(0) } }
+      .animate-fade-in { animation: fade-in .25s ease-out }
+    </style>
+  </head>
+  <body class="min-h-screen">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

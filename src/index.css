@@ -1,0 +1,4 @@
+/* index.css minimal: no fuerzas fondo ni color; Tailwind se encarga */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body { margin: 0; min-width: 350px; }
